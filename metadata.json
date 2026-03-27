@@ -1,0 +1,5 @@
+{
+  "name": "DUBAI KARAT",
+  "description": "Smart gold investment app for Dubai market with AI purity scanner, live prices, and financial news.",
+  "requestFramePermissions": ["microphone", "camera"]
+}

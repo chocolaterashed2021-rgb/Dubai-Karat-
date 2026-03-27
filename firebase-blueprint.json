@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phoneNumber": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role"]
+    },
+    "PortfolioItem": {
+      "title": "Portfolio Item",
+      "description": "A gold asset in the user's portfolio",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "karat": { "type": "string", "enum": ["18", "21", "22", "24"] },
+        "weight": { "type": "number" },
+        "buyPrice": { "type": "number" },
+        "purchaseDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "karat", "weight", "buyPrice"]
+    },
+    "AdvisorMessage": {
+      "title": "Advisor Message",
+      "description": "Message in the chat with the golden advisor",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "timestamp"]
+    },
+    "LimitOrder": {
+      "title": "Limit Order",
+      "description": "A pending buy order for gold",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetPrice": { "type": "number" },
+        "amount": { "type": "number" },
+        "karat": { "type": "string", "enum": ["18", "21", "22", "24"] },
+        "status": { "type": "string", "enum": ["pending", "executed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetPrice", "amount", "karat", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/users/{userId}/portfolio/{itemId}": {
+      "schema": "PortfolioItem",
+      "description": "User's gold assets"
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": "AdvisorMessage",
+      "description": "Chat history with the advisor"
+    },
+    "/users/{userId}/limitOrders/{orderId}": {
+      "schema": "LimitOrder",
+      "description": "User's pending buy orders"
+    }
+  }
+}

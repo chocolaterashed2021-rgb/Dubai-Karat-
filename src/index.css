@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #D4AF37;
+  --color-gold-light: #F9E29C;
+  --color-gold-dark: #B8860B;
+  --color-luxury-black: #0A0A0A;
+  --color-luxury-gray: #1A1A1A;
+}
+
+body {
+  background-color: var(--color-luxury-black);
+  color: white;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F9E29C 50%, #B8860B 100%);
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #D4AF37 0%, #F9E29C 50%, #B8860B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.luxury-card {
+  background-color: var(--color-luxury-gray);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 1rem;
+}
+
+.luxury-button {
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  color: black;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.luxury-button:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  text-align: right;
+}
+
